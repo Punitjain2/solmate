@@ -1,0 +1,459 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #a8e6cf 0%, #7fd3c1 50%, #5bc0be 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Pattern */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(168, 230, 207, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(127, 211, 193, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(91, 192, 190, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    z-index: 1;
+}
+
+/* Login Card */
+.login-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 50px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-square {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #2d9cdb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.logo-plus {
+    color: #5bc0be;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+    flex: 1;
+    justify-content: center;
+}
+
+.nav-link {
+    color: #2d9cdb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #5bc0be;
+}
+
+.lang-btn {
+    background: #2d9cdb;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.lang-btn:hover {
+    background: #1e7ba8;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 12px 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #9ca3af;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.tab::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #2d9cdb;
+    transition: width 0.3s ease;
+}
+
+.tab.active {
+    color: #2d9cdb;
+}
+
+.tab.active::after {
+    width: 100%;
+}
+
+.tab:hover {
+    color: #2d9cdb;
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: #5bc0be;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 16px 16px 48px;
+    border: 2px solid #a8e6cf;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: white;
+    color: #333;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2d9cdb;
+    box-shadow: 0 0 0 3px rgba(45, 156, 219, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #9ca3af;
+}
+
+.forgot-password {
+    color: #2d9cdb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    align-self: flex-start;
+    margin-top: -8px;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #5bc0be;
+    text-decoration: underline;
+}
+
+.login-btn {
+    background: #a8e6cf;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    align-self: flex-end;
+    box-shadow: 0 4px 12px rgba(168, 230, 207, 0.3);
+}
+
+.login-btn:hover {
+    background: #7fd3c1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(168, 230, 207, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Illustration */
+.illustration {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    width: 400px;
+    height: 400px;
+    pointer-events: none;
+}
+
+.illustration-item {
+    position: absolute;
+}
+
+/* Laptop */
+.laptop {
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 180px;
+    height: 120px;
+}
+
+.laptop-screen {
+    width: 160px;
+    height: 100px;
+    background: white;
+    border: 4px solid #2d9cdb;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.laptop-screen::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 60%;
+    background: linear-gradient(135deg, #a8e6cf 0%, #7fd3c1 100%);
+    border-radius: 4px;
+}
+
+.laptop-keyboard {
+    width: 180px;
+    height: 8px;
+    background: #2d9cdb;
+    border-radius: 0 0 4px 4px;
+    margin-top: -4px;
+    position: relative;
+}
+
+.laptop-keyboard::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 1px;
+}
+
+/* Coffee Cup */
+.coffee-cup {
+    right: 200px;
+    top: 35%;
+    width: 60px;
+    height: 70px;
+}
+
+.coffee-cup::before {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 60px;
+    background: white;
+    border: 3px solid #2d9cdb;
+    border-radius: 0 0 12px 12px;
+    border-top: none;
+}
+
+.coffee-cup::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 15px;
+    width: 12px;
+    height: 20px;
+    border: 2px solid #2d9cdb;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+}
+
+.coffee-liquid {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 45px;
+    background: #ff6b47;
+    border-radius: 0 0 8px 8px;
+    z-index: 1;
+}
+
+/* Plant */
+.plant {
+    right: 120px;
+    top: 60%;
+    width: 50px;
+    height: 100px;
+}
+
+.plant-pot {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 35px;
+    background: white;
+    border: 3px solid #2d9cdb;
+    border-radius: 0 0 8px 8px;
+}
+
+.plant-leaves {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 40px solid #4ade80;
+}
+
+.plant-leaves::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 30px solid #22c55e;
+}
+
+.plant-leaves::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 30px solid #22c55e;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 30px 30px;
+        max-width: 100%;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 16px;
+    }
+
+    .illustration {
+        display: none;
+    }
+
+    .tabs {
+        gap: 20px;
+    }
+
+    .tab {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 24px 20px;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 13px;
+    }
+}
+
